@@ -1,0 +1,82 @@
+extends layouts/main
+
+block content
+  - const listaPlanes = planes || []
+  - const subVista = suscripcion || usuario || { plan: 'free', estadoSuscripcion: 'libre', fechaVencimiento: null, email: null }
+  
+  section.page-header
+    p.eyebrow Membresía y Edición Física
+    h1 Planes del Almanaque Mundial
+    p.page-header__lead Empieza con las fichas esenciales gratuitas o activa un pase de prueba para validar el muro de datos históricos y exportaciones.
+
+  if mensaje
+    .alert.alert--success(role="status")= mensaje
+  if error
+    .alert.alert--error(role="alert")= error
+
+  section.current-status-card
+    div
+      span.label Estado actual en sesión
+      h2(data-plan-badge data-plan=sub.plan)= sub.nombrePlan || 'Edición Gratuita'
+      if sub.email
+        p.meta Vinculado a: #{sub.email}
+      if sub.fechaVencimiento
+        p.meta Vigente hasta: #{sub.fechaVencimiento}
+    if sub.plan !== 'free'
+      button.btn.btn--ghost(type="button" data-plan-cancelar) Cancelar suscripción
+
+  section.pricing-grid
+    each plan in listaPlanes
+      - const esActivo = sub.plan === plan.id
+      article.plan-card(data-plan-card=plan.id class=(esActivo ? 'is-active-plan' : ''))
+        .plan-card__head
+          span.plan-card__tag= plan.id.toUpperCase()
+          h2= plan.nombre
+          p.plan-card__price
+            if plan.precioMensual === 0
+              | Gratis
+            else
+              | $#{plan.precioMensual}
+              span /mes
+          if plan.precioAnual
+            p.plan-card__billing Facturación anual: $#{plan.precioAnual} USD
+
+        ul.plan-card__features
+          li Fichas base (clima, capital, sistema político y cultura)
+          li Comparador hasta #{plan.capacidades && plan.capacidades.comparadorMax ? plan.capacidades.comparadorMax : 2} países
+          li= (plan.capacidades && plan.capacidades.seriesHistoricas) ? 'Series históricas (10–30 años)' : 'Sin series históricas'
+          li= (plan.capacidades && plan.capacidades.exportarCsvPdf) ? 'Exportación CSV y reportes PDF' : 'Sin exportación de datos'
+          li= plan.incluyeEdicionFisica ? 'Beneficio prioritario en edición impresa anual' : 'Solo acceso digital'
+
+        .plan-card__actions
+          if esActivo
+            button.btn.btn--outline(type="button" disabled) Plan activo
+          else
+            button.btn.btn--navy(type="button" data-plan-activar=plan.id) Activar #{plan.nombre}
+
+  section.form-panel
+    h2 Vincular correo para pruebas locales
+    p.meta Guarda el estado del plan en <code>db/usuarios.json</code> además de la cookie de sesión.
+    form.inline-form(action="/suscripcion/activar" method="POST")
+      label.field
+        span Correo electrónico
+        input(type="email" name="email" required placeholder="tu-correo@dominio.com" value=sub.email || '')
+      label.field
+        span Plan
+        select(name="plan")
+          each plan in listaPlanes
+            option(value=plan.id selected=(sub.plan === plan.id))= plan.nombre
+      button.btn.btn--gold(type="submit") Guardar y activar
+
+  section.print-roadmap
+    h2 Hoja de ruta para la edición física
+    .roadmap-grid
+      article.roadmap-card
+        h3 1. Base verificada
+        p Consolidar fichas JSON, fuentes oficiales y glosarios por región antes de compilar.
+      article.roadmap-card
+        h3 2. Maqueta editorial
+        p Exportar capítulos a formato libro (tamaño carta o 6×9") con índices y mapas limpios.
+      article.roadmap-card
+        h3 3. Impresión bajo demanda
+        p Lanzar ediciones anuales limitadas o por encargo sin comprometer inventario inicial.

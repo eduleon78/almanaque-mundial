@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Almanaque Mundial — Edición Digital</title>
+  <!-- Tipografías clásicas editoriales (serif) y limpias para datos (sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- ========================================================================
+       BARRA SUPERIOR (HEADER)
+       ======================================================================== -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand" aria-label="Almanaque Mundial Inicio">
+        <div class="brand-mark">A</div>
+        <div class="brand-text">
+          <strong>Almanaque Mundial</strong>
+          <span>Edición Digital</span>
+        </div>
+      </a>
+
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Buscar por país, capital, idioma o región..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="topbar-actions">
+        <div class="count-pill" id="countryCount">
+          Mostrando <strong>10</strong> de <strong>10</strong> países
+        </div>
+        <button class="btn btn-primary" id="openSubModalBtn" type="button">
+          Pase Anual / Suscribirse
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       HERO COMPACTO & PULSO DEL DÍA
+       ======================================================================== -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow">Compendio Geográfico, Político y Cultural</div>
+        <h1>El mundo estructurado, claro y siempre a mano.</h1>
+        <p>
+          Consulta fichas estandarizadas de naciones con datos demográficos, climas,
+          sistemas de gobierno y tradiciones. Diseñado con el rigor de un almanaque
+          clásico y la agilidad de una base de datos viva.
+        </p>
+      </div>
+
+      <aside class="pulse-card" aria-label="Pulso del Día">
+        <div class="pulse-header">
+          <span class="pulse-label">Pulso del Día</span>
+          <span class="badge badge-pro">Dato Destacado</span>
+        </div>
+        <h3 id="pulseTitle">Diversidad lingüística global</h3>
+        <p id="pulseText">
+          En el mundo existen alrededor de 195 países soberanos reconocidos y más de
+          7.000 idiomas vivos. Asia y África concentran cerca del 65% de las lenguas
+          documentadas del planeta.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       LAYOUT PRINCIPAL: FILTROS + GRILLA DE PAÍSES
+       ======================================================================== -->
+  <main class="container main-layout">
+    <!-- Panel de filtros -->
+    <aside class="filters-panel" aria-label="Filtros del catálogo">
+      <div class="filters-header">
+        <h2>Filtros</h2>
+        <span class="badge">En vivo</span>
+      </div>
+
+      <div class="filter-group">
+        <label for="regionFilter">Región</label>
+        <select id="regionFilter">
+          <option value="">Todas las regiones</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="climateFilter">Clima dominante</label>
+        <select id="climateFilter">
+          <option value="">Todos los climas</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="systemFilter">Sistema político</label>
+        <select id="systemFilter">
+          <option value="">Todos los sistemas</option>
+        </select>
+      </div>
+
+      <button class="btn btn-outline" id="clearFiltersBtn" type="button" style="width: 100%; margin-top: 0.25rem;">
+        Limpiar filtros
+      </button>
+
+      <div class="filter-note">
+        Esta maqueta incluye <strong>10 naciones representativas</strong> de los cinco
+        continentes. Haz clic en cualquier tarjeta para abrir su ficha completa.
+      </div>
+    </aside>
+
+    <!-- Grilla de países -->
+    <section aria-label="Catálogo de países">
+      <div class="countries-grid" id="countriesGrid">
+        <!-- Se renderiza dinámicamente con JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       SECCIÓN INFERIOR: COMPARADOR RÁPIDO & EDICIÓN FÍSICA
+       ======================================================================== -->
+  <section class="section-divider">
+    <div class="container">
+      <!-- Comparador de 2 países -->
+      <div class="comparator-card">
+        <div class="comparator-header">
+          <div>
+            <h2>Comparador Rápido</h2>
+            <p>Enfrenta dos naciones lado a lado para contrastar sus indicadores base.</p>
+          </div>
+          <div class="comparator-selectors">
+            <select id="compareSelectA" aria-label="Primer país a comparar"></select>
+            <span style="font-weight: 600; color: var(--gold);">vs.</span>
+            <select id="compareSelectB" aria-label="Segundo país a comparar"></select>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="compare-table" id="compareTable">
+            <!-- Se actualiza dinámicamente -->
+          </table>
+        </div>
+      </div>
+
+      <!-- Banner Edición Física Bajo Demanda -->
+      <div class="print-banner">
+        <div>
+          <span class="badge badge-pro" style="margin-bottom: 0.5rem;">Próximo Proyecto</span>
+          <h3>Edición Física Anual Bajo Demanda</h3>
+          <p>
+            Cada año compilaremos el Almanaque Mundial en un volumen de tapa blanda y
+            tapa dura para coleccionistas, bibliotecas y escuelas. Los suscriptores
+            del Pase Anual tendrán acceso anticipado y descuento exclusivo.
+          </p>
+        </div>
+        <button class="btn btn-gold" id="openSubFromBannerBtn" type="button">
+          Ver planes y lista de espera
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      Almanaque Mundial — Edición Digital · Maqueta interactiva editorial (HTML, CSS y JS vanilla).
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL: FICHA DE PAÍS DETALLADA
+       ======================================================================== -->
+  <div class="modal-backdrop" id="countryModal" role="dialog" aria-modal="true" aria-labelledby="modalCountryName">
+    <div class="modal-dialog">
+      <button class="modal-close" id="closeCountryModal" type="button" aria-label="Cerrar ficha">&times;</button>
+
+      <div class="country-modal-header">
+        <div class="country-header-top">
+          <div class="flag-big" id="modalFlag">🌐</div>
+          <div>
+            <h2 id="modalCountryName">País</h2>
+            <div class="official-name" id="modalOfficialName">Nombre oficial</div>
+          </div>
+        </div>
+        <div class="tag-list">
+          <span class="badge" id="modalIso">ISO</span>
+          <span class="badge" id="modalRegion">Región</span>
+          <span class="badge badge-pro">Ficha Verificada</span>
+        </div>
+        <p class="country-summary" id="modalSummary"></p>
+      </div>
+
+      <div class="kpi-strip" id="modalKpis">
+        <!-- KPIs dinámicos -->
+      </div>
+
+      <div class="tabs-bar" role="tablist">
+        <button class="tab-btn active" type="button" data-tab="geografia">Geografía y Clima</button>
+        <button class="tab-btn" type="button" data-tab="politica">Gobierno y Política</button>
+        <button class="tab-btn" type="button" data-tab="cultura">Cultura y Tradiciones</button>
+        <button class="tab-btn" type="button" data-tab="pro">★ Datos Pro (Suscripción)</button>
+      </div>
+
+      <div class="tab-content" id="modalTabContent">
+        <!-- Contenido de la pestaña activa -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: SUSCRIPCIÓN / PASE ANUAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="subModal" role="dialog" aria-modal="true" aria-labelledby="subModalTitle">
+    <div class="modal-dialog">
+      <button class="modal-close" id="closeSubModal" type="button" aria-label="Cerrar planes">&times;</button>
+
+      <div class="sub-modal-body">
+        <div class="sub-header">
+          <span class="badge badge-pro">Almanaque Mundial Pro</span>
+          <h2 id="subModalTitle">Elige tu nivel de consulta</h2>
+          <p>
+            Accede gratis a las fichas esenciales de cada nación o suscríbete al Pase
+            Anual para desbloquear series históricas, descargas y dossiers editoriales.
+          </p>
+        </div>
+
+        <div class="plans-grid">
+          <article class="plan-card">
+            <div>
+              <span class="badge">Acceso Libre</span>
+              <div class="plan-price">$0 <span>/ siempre</span></div>
+              <ul class="plan-list">
+                <li>✓ Ficha esencial de países y capitales</li>
+                <li>✓ Clima dominante y biomas principales</li>
+                <li>✓ Sistema político y división territorial</li>
+                <li>✓ Cultura, gastronomía y tradiciones clave</li>
+                <li>✓ Comparador rápido de 2 países</li>
+              </ul>
+            </div>
+            <button class="btn btn-outline" id="stayFreeBtn" type="button">Seguir con versión Gratis</button>
+          </article>
+
+          <article class="plan-card featured">
+            <div>
+              <span class="badge badge-pro">Recomendado</span>
+              <div class="plan-price">$29 <span>/ año</span></div>
+              <ul class="plan-list">
+                <li>✓ Todo lo incluido en Acceso Libre</li>
+                <li>✓ Series históricas (10 a 30 años)</li>
+                <li>✓ Exportación ilimitada en PDF y CSV</li>
+                <li>✓ Comparador avanzado de hasta 4 países</li>
+                <li>✓ Dossier geopolítico y económico anual</li>
+                <li>✓ Prioridad y descuento en la Edición Física</li>
+              </ul>
+            </div>
+            <button class="btn btn-gold" id="demoSubscribeBtn" type="button">Probar Pase Anual (Demo)</button>
+          </article>
+        </div>
+
+        <div class="physical-note">
+          <strong>Futura Edición Física Bajo Demanda:</strong> estamos preparando la
+          primera tirada impresa del Almanaque Mundial para quienes desean conservarlo
+          en biblioteca.
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+[
+  {
+    "iso2": "VE",
+    "nombre": "Venezuela",
+    "nombreOficial": "República Bolivariana de Venezuela",
+    "region": "América Latina y el Caribe",
+    "geografia": {
+      "capital": "Caracas",
+      "climas": ["Tropical", "Sabana", "Montaña"],
+      "superficie_km2": 916445,
+      "husoHorario": "UTC-4"
+    },
+    "politica": {
+      "sistema": "República federal presidencialista",
+      "division": "23 estados, Distrito Capital y Dependencias Federales"
+    },
+    "cultura": {
+      "idiomas": ["Español"],
+      "tradiciones": ["Feria de la Chinita", "Diablos Danzantes de Yare", "Pabellón criollo"]
+    },
+    "demografia": {
+      "poblacionEstimada": 28400000,
+      "urbanizacionPct": 88.5
+    },
+    "premium": {
+      "bloqueado": false,
+      "seriesHistoricas": [
+        { "anio": 2005, "poblacion": 26725000, "urbanizacionPct": 86.2 },
+        { "anio": 2015, "poblacion": 30081000, "urbanizacionPct": 88.1 },
+        { "anio": 2025, "poblacion": 28400000, "urbanizacionPct": 88.5 }
+      ],
+      "dossierGeopolitico": "Cuenca del Orinoco, fachada caribeña y dinámica de integración regional."
+    }
+  },
+  {
+    "iso2": "JP",
+    "nombre": "Japón",
+    "nombreOficial": "Estado del Japón",
+    "region": "Asia Oriental",
+    "geografia": {
+      "capital": "Tokio",
+      "climas": ["Templado", "Subtropical húmedo", "Subártico"],
+      "superficie_km2": 377975,
+      "husoHorario": "UTC+9"
+    },
+    "politica": {
+      "sistema": "Monarquía constitucional parlamentaria",
+      "division": "47 prefecturas"
+    },
+    "cultura": {
+      "idiomas": ["Japonés"],
+      "tradiciones": ["Hanami", "Ceremonia del té", "Matsuri estacionales"]
+    },
+    "demografia": {
+      "poblacionEstimada": 123900000,
+      "urbanizacionPct": 92.0
+    },
+    "premium": {
+      "bloqueado": false,
+      "seriesHistoricas": [
+        { "anio": 2005, "poblacion": 127770000, "urbanizacionPct": 86.0 },
+        { "anio": 2015, "poblacion": 127140000, "urbanizacionPct": 91.4 },
+        { "anio": 2025, "poblacion": 123900000, "urbanizacionPct": 92.0 }
+      ],
+      "dossierGeopolitico": "Archipiélago sísmico de alta densidad industrial y transición demográfica avanzada."
+    }
+  },
+  {
+    "iso2": "ES",
+    "nombre": "España",
+    "nombreOficial": "Reino de España",
+    "region": "Europa Occidental",
+    "geografia": {
+      "capital": "Madrid",
+      "climas": ["Mediterráneo", "Oceánico", "Semiárido"],
+      "superficie_km2": 505990,
+      "husoHorario": "UTC+1"
+    },
+    "politica": {
+      "sistema": "Monarquía constitucional parlamentaria",
+      "division": "17 comunidades autónomas y 2 ciudades autónomas"
+    },
+    "cultura": {
+      "idiomas": ["Español", "Catalán", "Gallego", "Euskera"],
+      "tradiciones": ["Las Fallas", "Camino de Santiago", "Cultura de tapas"]
+    },
+    "demografia": {
+      "poblacionEstimada": 48600000,
+      "urbanizacionPct": 81.3
+    },
+    "premium": {
+      "bloqueado": false,
+      "seriesHistoricas": [
+        { "anio": 2005, "poblacion": 43660000, "urbanizacionPct": 76.7 },
+        { "anio": 2015, "poblacion": 46440000, "urbanizacionPct": 79.6 },
+        { "anio": 2025, "poblacion": 48600000, "urbanizacionPct": 81.3 }
+      ],
+      "dossierGeopolitico": "Puente demográfico y comercial entre la Unión Europea, el Mediterráneo y América."
+    }
+  },
+  {
+    "iso2": "BR",
+    "nombre": "Brasil",
+    "nombreOficial": "República Federativa del Brasil",
+    "region": "América Latina y el Caribe",
+    "geografia": {
+      "capital": "Brasilia",
+      "climas": ["Ecuatorial", "Tropical", "Subtropical húmedo"],
+      "superficie_km2": 8515767,
+      "husoHorario": "UTC-3"
+    },
+    "politica": {
+      "sistema": "República federal presidencialista",
+      "division": "26 estados y 1 Distrito Federal"
+    },
+    "cultura": {
+      "idiomas": ["Portugués"],
+      "tradiciones": ["Carnaval", "Capoeira", "Festa Junina"]
+    },
+    "demografia": {
+      "poblacionEstimada": 212500000,
+      "urbanizacionPct": 87.8
+    },
+    "premium": {
+      "bloqueado": false,
+      "seriesHistoricas": [
+        { "anio": 2005, "poblacion": 186100000, "urbanizacionPct": 82.8 },
+        { "anio": 2015, "poblacion": 204400000, "urbanizacionPct": 85.7 },
+        { "anio": 2025, "poblacion": 212500000, "urbanizacionPct": 87.8 }
+      ],
+      "dossierGeopolitico": "Mayor economía sudamericana, cuenca amazónica y liderazgo agroexportador."
+    }
+  },
+  {
+    "iso2": "MA",
+    "nombre": "Marruecos",
+    "nombreOficial": "Reino de Marruecos",
+    "region": "África del Norte",
+    "geografia": {
+      "capital": "Rabat",
+      "climas": ["Mediterráneo", "Árido", "Montaña"],
+      "superficie_km2": 446550,
+      "husoHorario": "UTC+1"
+    },
+    "politica": {
+      "sistema": "Monarquía constitucional",
+      "division": "12 regiones"
+    },
+    "cultura": {
+      "idiomas": ["Árabe", "Tamazight"],
+      "tradiciones": ["Moussem", "Artesanía del Atlas", "Gastronomía del Magreb"]
+    },
+    "demografia": {
+      "poblacionEstimada": 37800000,
+      "urbanizacionPct": 65.1
+    },
+    "premium": {
+      "bloqueado": false,
+      "seriesHistoricas": [
+        { "anio": 2005, "poblacion": 30490000, "urbanizacionPct": 55.1 },
+        { "anio": 2015, "poblacion": 34800000, "urbanizacionPct": 60.8 },
+        { "anio": 2025, "poblacion": 37800000, "urbanizacionPct": 65.1 }
+      ],
+      "dossierGeopolitico": "Control del estrecho de Gibraltar, corredores logísticos atlánticos y energía solar."
+    }
+  },
+  {
+    "iso2": "CH",
+    "nombre": "Suiza",
+    "nombreOficial": "Confederación Suiza",
+    "region": "Europa Occidental",
+    "geografia": {
+      "capital": "Berna",
+      "climas": ["Alpino", "Templado", "Montaña"],
+      "superficie_km2": 41285,
+      "husoHorario": "UTC+1"
+    },
+    "politica": {
+      "sistema": "República federal directorial",
+      "division": "26 cantones"
+    },
+    "cultura": {
+      "idiomas": ["Alemán", "Francés", "Italiano", "Romanche"],
+      "tradiciones": ["Fête des Vignerons", "Alpenhorn", "Ferias cantonales"]
+    },
+    "demografia": {
+      "poblacionEstimada": 8900000,
+      "urbanizacionPct": 74.2
+    },
+    "premium": {
+      "bloqueado": false,
+      "seriesHistoricas": [
+        { "anio": 2005, "poblacion": 7430000, "urbanizacionPct": 73.3 },
+        { "anio": 2015, "poblacion": 8280000, "urbanizacionPct": 73.9 },
+        { "anio": 2025, "poblacion": 8900000, "urbanizacionPct": 74.2 }
+      ],
+      "dossierGeopolitico": "Neutralidad institucional, democracia directa cantonal y servicios financieros."
+    }
+  }
+]

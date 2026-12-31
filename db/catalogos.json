@@ -1,0 +1,28 @@
+{
+  "regiones": [
+    "América Latina y el Caribe",
+    "Asia Oriental",
+    "Europa Occidental",
+    "África del Norte"
+  ],
+  "climas": [
+    "Tropical",
+    "Sabana",
+    "Montaña",
+    "Ecuatorial",
+    "Templado",
+    "Subtropical húmedo",
+    "Subártico",
+    "Mediterráneo",
+    "Oceánico",
+    "Semiárido",
+    "Árido",
+    "Alpino"
+  ],
+  "sistemas": [
+    "República federal presidencialista",
+    "Monarquía constitucional parlamentaria",
+    "Monarquía constitucional",
+    "República federal directorial"
+  ]
+}

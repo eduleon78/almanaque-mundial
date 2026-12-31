@@ -1,0 +1,104 @@
+extends layouts/main
+
+block content
+  - const catalogosData = catalogos || { regiones: [], climas: [], sistemas: [] }
+  - const paisesIniciales = paises || []
+  - const totalInicial = typeof totalPaises === 'number' ? totalPaises : paisesIniciales.length
+
+  section.hero
+    .hero__content
+      p.eyebrow Compendio Universal · Edición 2026
+      h1 Un almanaque vivo para consultar países, climas, gobiernos y tradiciones
+      p.hero__lead Explora fichas esenciales de acceso libre o desbloquea series históricas, comparativas ampliadas y reportes descargables con tu pase editorial.
+      .hero__actions
+        a.btn.btn--navy(href="#catalogo-grid") Explorar países
+        a.btn.btn--outline(href="/suscripcion") Ver planes y libro físico
+    aside.hero__pulse
+      h2 Pulso del Almanaque
+      dl.pulse-list
+        div
+          dt Países en catálogo
+          dd#kpi-total= totalInicial
+        div
+          dt Cobertura
+          dd Clima · Política · Cultura
+        div
+          dt Formato futuro
+          dd Digital + Impresión POD
+
+  section.filters-bar(aria-label="Filtros del catálogo")
+    form#filtros-form.filters-form(action="/api/paises" method="GET")
+      .field
+        label(for="filtro-texto") Buscar país o capital
+        input#filtro-texto(type="search" name="texto" placeholder="Ej. Venezuela, Tokio, Andes...")
+
+      .field
+        label(for="filtro-region") Región
+        select#filtro-region(name="region")
+          option(value="") Todas las regiones
+          each region in catalogosData.regiones
+            option(value=region)= region
+
+      .field
+        label(for="filtro-clima") Clima dominante
+        select#filtro-clima(name="clima")
+          option(value="") Todos los climas
+          each clima in catalogosData.climas
+            option(value=clima)= clima
+
+      .field
+        label(for="filtro-sistema") Sistema político
+        select#filtro-sistema(name="sistema")
+          option(value="") Todos los sistemas
+          each sistema in catalogosData.sistemas
+            option(value=sistema)= sistema
+
+      button#btn-limpiar-filtros.btn.btn--ghost(type="button") Limpiar
+
+  section#catalogo-grid.catalog-section
+    .section-head
+      h2 Fichas de Países
+      p#catalogo-resumen.section-meta Mostrando #{totalInicial} registros
+
+    #paises-grid.countries-grid
+      each pais in paisesIniciales
+        - const isoLower = String(pais.iso2 || '').trim().toLowerCase()
+        article.country-card(data-iso2=pais.iso2)
+          .country-card__top
+            .country-card__identity
+              if isoLower
+                img.country-flag(
+                  src=`https://flagcdn.com/w40/${isoLower}.png`
+                  srcset=`https://flagcdn.com/w80/${isoLower}.png 2x`
+                  alt=`Bandera de ${pais.nombre}`
+                  width="28"
+                  height="20"
+                  loading="eager"
+                )
+              span.country-card__iso= pais.iso2
+            if pais.premium && pais.premium.bloqueado
+              span.tag.tag--locked Pro
+            else
+              span.tag.tag--open Completo
+          h3.country-card__title
+            a(href=`/pais/${pais.iso2}`)= pais.nombre
+          p.country-card__capital Capital: #{pais.geografia && pais.geografia.capital ? pais.geografia.capital : '—'}
+          p.country-card__meta Sistema: #{pais.politica && pais.politica.sistema ? pais.politica.sistema : '—'}
+          .country-card__actions
+            a.btn.btn--sm.btn--navy(href=`/pais/${pais.iso2}`) Abrir ficha
+            button.btn.btn--sm.btn--outline(type="button" data-comparar-iso2=pais.iso2) Comparar
+
+  section#comparador.comparator-section
+    .section-head
+      h2 Comparador Lado a Lado
+      p.section-meta Selecciona países desde sus tarjetas para contrastar clima, gobierno y datos clave.
+    #comparador-panel.comparator-panel
+      p.empty-state Aún no has seleccionado países para comparar.
+
+  section.edition-callout
+    .edition-callout__box
+      div
+        p.eyebrow Proyecto Editorial a Futuro
+        h2 Almanaque Mundial — Edición Impresa Bajo Demanda
+        p Los suscriptores del Pase Anual contarán con acceso anticipado al compendio anual en PDF de alta resolución y beneficios para tiradas físicas.
+      a.btn.btn--gold(href="/suscripcion") Conocer Pase Anual

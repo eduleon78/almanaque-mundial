@@ -1,0 +1,55 @@
+doctype html
+html(lang="es")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= titulo || 'Almanaque Mundial — Edición Digital'
+    link(rel="stylesheet" href="/css/variables.css")
+    link(rel="stylesheet" href="/css/base.css")
+    link(rel="stylesheet" href="/css/layout.css")
+    link(rel="stylesheet" href="/css/components.css")
+  body
+    - const sub = usuario || { plan: 'free', nombrePlan: 'Edición Gratuita', email: null }
+    header.topbar
+      .topbar__inner
+        a.brand(href="/")
+          span.brand__mark AM
+          span.brand__text Almanaque Mundial
+
+        nav.nav(aria-label="Navegación principal")
+          a.nav__link(href="/") Catálogo
+          a.nav__link(href="/#comparador") Comparador
+          a.nav__link(href="/suscripcion") Planes y Edición Física
+
+        .topbar__actions
+          span.badge(data-plan-badge data-plan=sub.plan class=(sub.plan === 'free' ? 'badge--free' : 'badge--pro'))= sub.nombrePlan || 'Plan Free'
+          button.btn.btn--gold(type="button" data-open-subscription-modal) Gestionar pase
+
+    main.page-main
+      block content
+
+    footer.footer
+      .footer__inner
+        p Almanaque Mundial — Compendio geográfico, político, cultural y estadístico.
+        p.footer__note Datos base en consulta libre · Series históricas y edición impresa bajo demanda en fase editorial.
+
+    //- Modal reutilizable para activar planes desde cualquier vista
+    dialog#modal-suscripcion.modal(aria-labelledby="modal-sub-title")
+      .modal__box
+        .modal__header
+          h2#modal-sub-title Acceso Editorial y Suscripciones
+          button.modal__close(type="button" data-close-subscription-modal aria-label="Cerrar") ×
+        .modal__body
+          p#suscripcion-estado-msg.status-banner(role="status" aria-live="polite")
+          label.field
+            span Correo para vincular tu pase (opcional en pruebas)
+            input#suscripcion-email(type="email" name="email" placeholder="lector@ejemplo.com" value=sub.email || '')
+          .modal-plans
+            button.btn.btn--outline(type="button" data-plan-activar="free") Volver a Free
+            button.btn.btn--navy(type="button" data-plan-activar="pro") Activar Pro ($9/mes)
+            button.btn.btn--gold(type="button" data-plan-activar="anual") Activar Anual ($84/año)
+          .modal__footer-link
+            a(href="/suscripcion") Ver comparativa completa y edición física →
+
+    script(type="module" src="/js/main.js")
+    block scripts

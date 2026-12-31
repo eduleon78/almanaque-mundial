@@ -1,0 +1,153 @@
+extends layouts/main
+
+block content
+  - const ficha = pais || {}
+  - const geo = ficha.geografia || {}
+  - const pol = ficha.politica || {}
+  - const cul = ficha.cultura || {}
+  - const dem = ficha.demografia || {}
+  - const prem = ficha.premium || {}
+  - const bloqueadoPro = Boolean(prem.bloqueado)
+  - const series = Array.isArray(prem.seriesHistoricas) ? prem.seriesHistoricas : []
+
+  section.country-detail
+    .country-detail__nav
+      a.btn.btn--sm.btn--ghost(href="/") ← Volver al catálogo
+
+    header.country-detail__header
+      div
+        p.eyebrow #{ficha.region || 'Región sin especificar'} · ISO #{ficha.iso2 || '—'}
+        h1= ficha.nombre || 'Ficha de país'
+        if ficha.nombreOficial
+          p.country-detail__official= ficha.nombreOficial
+      .country-detail__actions
+        if ficha.iso2
+          button.btn.btn--outline(type="button" data-comparar-iso2=ficha.iso2) Comparar
+          if bloqueadoPro
+            button.btn.btn--gold(type="button" data-open-subscription-modal) Exportar CSV (Pro)
+          else
+            a.btn.btn--navy(href=`/api/paises/${ficha.iso2}/exportar.csv`) Exportar CSV
+
+    section.country-kpis(aria-label="Indicadores clave")
+      article.kpi-card
+        span.kpi-card__label Capital
+        strong.kpi-card__value= geo.capital || '—'
+      article.kpi-card
+        span.kpi-card__label Superficie
+        strong.kpi-card__value= typeof geo.superficie_km2 === 'number' ? `${geo.superficie_km2.toLocaleString('es-VE')} km²` : '—'
+      article.kpi-card
+        span.kpi-card__label Población estimada
+        strong.kpi-card__value= typeof dem.poblacionEstimada === 'number' ? dem.poblacionEstimada.toLocaleString('es-VE') : '—'
+      article.kpi-card
+        span.kpi-card__label Huso horario
+        strong.kpi-card__value= geo.husoHorario || '—'
+
+    .tabs-bar(role="tablist" aria-label="Secciones de la ficha del país")
+      button.tab-btn.is-active(type="button" role="tab" aria-selected="true" aria-controls="panel-geografia" data-tab-target="panel-geografia") Geografía
+      button.tab-btn(type="button" role="tab" aria-selected="false" aria-controls="panel-politica" data-tab-target="panel-politica") Política
+      button.tab-btn(type="button" role="tab" aria-selected="false" aria-controls="panel-cultura" data-tab-target="panel-cultura") Cultura
+      button.tab-btn(type="button" role="tab" aria-selected="false" aria-controls="panel-historico" data-tab-target="panel-historico")
+        | Series históricas
+        if bloqueadoPro
+          span.tag.tag--locked Pro
+
+    .tab-panels
+      section#panel-geografia.tab-panel.is-active(role="tabpanel")
+        h2 Geografía y clima
+        dl.detail-grid
+          div
+            dt Capital
+            dd= geo.capital || '—'
+          div
+            dt Climas dominantes
+            dd= (geo.climas && geo.climas.length) ? geo.climas.join(', ') : '—'
+          div
+            dt Superficie
+            dd= typeof geo.superficie_km2 === 'number' ? `${geo.superficie_km2.toLocaleString('es-VE')} km²` : '—'
+          div
+            dt Huso horario
+            dd= geo.husoHorario || '—'
+
+      section#panel-politica.tab-panel(role="tabpanel" hidden)
+        h2 Organización política
+        dl.detail-grid
+          div
+            dt Sistema de gobierno
+            dd= pol.sistema || '—'
+          div
+            dt División territorial
+            dd= pol.division || '—'
+
+      section#panel-cultura.tab-panel(role="tabpanel" hidden)
+        h2 Cultura y sociedad
+        dl.detail-grid
+          div
+            dt Idiomas
+            dd= (cul.idiomas && cul.idiomas.length) ? cul.idiomas.join(', ') : '—'
+          div
+            dt Tradiciones destacadas
+            dd
+              if cul.tradiciones && cul.tradiciones.length
+                ul.detail-list
+                  each tradicion in cul.tradiciones
+                    li= tradicion
+              else
+                | —
+          div
+            dt Urbanización estimada
+            dd= typeof dem.urbanizacionPct === 'number' ? `${dem.urbanizacionPct}%` : '—'
+
+      section#panel-historico.tab-panel(role="tabpanel" hidden)
+        h2 Series históricas y dossier (Pro)
+        if bloqueadoPro
+          .paywall-box
+            p.eyebrow Contenido restringido · Pase Pro o Anual
+            h3 Desbloquea series de 20+ años y análisis geopolítico
+            p Tu sesión actual está en el plan gratuito. Activa un pase para consultar la evolución demográfica, urbanización y notas editoriales completas.
+            .paywall-box__actions
+              button.btn.btn--gold(type="button" data-open-subscription-modal) Activar pase ahora
+              a.btn.btn--outline(href="/suscripcion") Ver planes
+        else
+          if prem.dossierGeopolitico
+            p.dossier-note= prem.dossierGeopolitico
+          if series.length
+            .table-wrap
+              table.comparator-table
+                <thead>
+                  <tr>
+                    <th scope="col">Año</th>
+                    <th scope="col">Población</th>
+                    <th scope="col">Urbanización (%)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  each fila in series
+                    tr
+                      td= fila.anio
+                      td= typeof fila.poblacion === 'number' ? fila.poblacion.toLocaleString('es-VE') : '—'
+                      td= typeof fila.urbanizacionPct === 'number' ? `${fila.urbanizacionPct}%` : '—'
+          else
+            p.empty-state No hay series históricas cargadas para este país todavía.
+
+block scripts
+  script(type="module").
+    const tabs = document.querySelectorAll('[data-tab-target]');
+    const panels = document.querySelectorAll('.tab-panel');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.dataset.tabTarget;
+
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+
+        panels.forEach((panel) => {
+          const match = panel.id === targetId;
+          panel.classList.toggle('is-active', match);
+          panel.hidden = !match;
+        });
+      });
+    });
